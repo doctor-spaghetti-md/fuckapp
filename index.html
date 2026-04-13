@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUCK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="screen-list">
+      <div class="brand-mark">
+        <div class="brand-icon">✦</div>
+        <div>
+          <h1>FUCK</h1>
+          <p>Prototype screens</p>
+        </div>
+      </div>
+
+      <button class="screen-chip active" data-screen="home">Home</button>
+      <button class="screen-chip" data-screen="discover">Discover</button>
+      <button class="screen-chip" data-screen="genre">Genre</button>
+      <button class="screen-chip" data-screen="mood">Mood</button>
+      <button class="screen-chip" data-screen="song">Song</button>
+      <button class="screen-chip" data-screen="friends">Friends</button>
+      <button class="screen-chip" data-screen="friend-profile">Friend Profile</button>
+      <button class="screen-chip" data-screen="profile">My Profile</button>
+
+      <!-- <div class="helper-box">
+        <strong>Figma note panel</strong>
+        <p id="figma-note">Select a screen to see what matters most when rebuilding it in Figma.</p>
+        <button class="primary-button full" id="toggle-notes-btn" style="margin-top:10px;">Show/Hide Figma Notes</button>
+      </div> -->
+    </aside>
+
+    <main class="preview-area">
+      <div class="prototype-stage">
+        <div class="notes-side-panel hidden" id="notes-side-panel">
+          <div class="notes-side-header">
+            <h3>Figma Build Notes</h3>
+            <p>Screen-specific beginner steps loaded from <code>notes.json</code>.</p>
+          </div>
+          <div id="notes-side-content"></div>
+        </div>
+        <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+
+          <section class="screen active" id="home">
+            <header class="topbar brand-topbar">
+              <div class="brand-inline">
+                <span class="brand-icon small">✦</span>
+                <span class="brand-name">FUCK</span>
+              </div>
+              <button class="ghost-button" id="home-menu-btn" title="Settings / menu">⋯</button>
+            </header>
+
+            <div class="content">
+              <div class="section-header">
+                <h2>Recent Activity</h2>
+                <button class="inline-link" id="home-view-all">View all</button>
+              </div>
+              <div class="activity-list" id="home-activity"></div>
+
+              <div class="section-header">
+                <h2>Your Top Rated</h2>
+                <span>This month</span>
+              </div>
+              <div class="card-row" id="home-top-rated"></div>
+
+              <div class="section-header">
+                <h2>You Recently Rated</h2>
+                <span>Latest opinions</span>
+              </div>
+              <div class="card-row tall" id="home-recently-rated"></div>
+
+              <div class="section-header">
+                <h2>Friends Are Listening To</h2>
+                <span>Right at this fucking second</span>
+              </div>
+              <div class="card-row tall" id="home-friends-listening"></div>
+
+              <div class="section-header">
+                <h2>Recommended For You</h2>
+                <span>Based on your ratings</span>
+              </div>
+              <div class="recommendation-stack" id="home-recommendations"></div>
+            </div>
+          </section>
+
+          <section class="screen" id="discover">
+            <header class="topbar">
+              <div>
+                <p class="eyebrow">Explore</p>
+                <h2>Discover</h2>
+              </div>
+              <button class="ghost-button" id="discover-search-btn" title="Run search">⌕</button>
+            </header>
+
+            <div class="content">
+              <div class="search-actions">
+                <label class="searchbar small-grow">
+                  <span>⌕</span>
+                  <input type="text" id="discover-search" placeholder="Search songs, albums, artists, moods" />
+                </label>
+                <button class="primary-button" id="discover-search-submit">Search</button>
+              </div>
+
+              <div class="toggle-row">
+                <button class="toggle active" data-discover-type="songs">Songs</button>
+                <button class="toggle" data-discover-type="albums">Albums</button>
+                <button class="toggle" data-discover-type="artists">Artists</button>
+              </div>
+
+              <div class="section-header">
+                <h2>Explore by Genre</h2>
+                <span>Tap a lane</span>
+              </div>
+              <div class="tag-grid" id="discover-genres"></div>
+
+              <div class="section-header">
+                <h2>Explore by Mood</h2>
+                <span>Tap a state</span>
+              </div>
+              <div class="tag-grid" id="discover-moods"></div>
+
+              <div class="section-header">
+                <h2>Global Top Rated</h2>
+                <span id="discover-top-rated-label">Songs</span>
+              </div>
+              <div class="list-cards" id="discover-top-rated"></div>
+            </div>
+          </section>
+
+          <section class="screen" id="genre">
+            <header class="topbar">
+              <button class="ghost-button back-button" data-target="discover">←</button>
+              <div>
+                <p class="eyebrow">Genre</p>
+                <h2 id="genre-title">Genre</h2>
+              </div>
+              <button class="ghost-button" id="genre-favorite">♡</button>
+            </header>
+
+            <div class="content">
+              <div class="hero-card gradient-genre">
+                <p class="eyebrow">Read on this genre</p>
+                <h3 id="genre-read-title">A genre profile.</h3>
+                <p id="genre-read-copy">What it tends to reward, and how you tend to react to it.</p>
+              </div>
+
+              <div class="section-header">
+                <h2 id="genre-top-heading">Top Rated in Genre</h2>
+                <span>All time</span>
+              </div>
+              <div class="list-cards" id="genre-top-rated"></div>
+
+              <div class="section-header">
+                <h2 id="genre-trending-heading">Trending in Genre</h2>
+                <span>This week</span>
+              </div>
+              <div class="list-cards" id="genre-trending"></div>
+
+              <div class="section-header">
+                <h2>Your Relationship with this Genre</h2>
+                <span>What you've rated</span>
+              </div>
+              <div class="activity-list" id="genre-relationship"></div>
+
+              <div class="section-header">
+                <h2>Friends Activity</h2>
+                <span>Recent genre-adjacent ratings</span>
+              </div>
+              <div class="activity-list" id="genre-friends-activity"></div>
+
+              <div class="section-header">
+                <h2>Popular Artists</h2>
+                <span>Anchors</span>
+              </div>
+              <div class="tag-grid small" id="genre-artists"></div>
+            </div>
+          </section>
+
+          <section class="screen" id="mood">
+            <header class="topbar">
+              <button class="ghost-button back-button" data-target="discover">←</button>
+              <div>
+                <p class="eyebrow">Mood</p>
+                <h2 id="mood-title">Mood</h2>
+              </div>
+              <button class="ghost-button" id="mood-favorite">☾</button>
+            </header>
+
+            <div class="content">
+              <div class="hero-card gradient-mood">
+                <p class="eyebrow">Mood profile</p>
+                <h3 id="mood-read-title">A mood profile.</h3>
+                <p id="mood-read-copy">How this space behaves, and how you tend to use it.</p>
+              </div>
+
+              <div class="section-header">
+                <h2 id="mood-top-heading">Top Rated in Mood</h2>
+                <span>Core picks</span>
+              </div>
+              <div class="list-cards" id="mood-top-rated"></div>
+
+              <div class="section-header">
+                <h2>Trending in this Mood</h2>
+                <span>Right now</span>
+              </div>
+              <div class="list-cards" id="mood-trending"></div>
+
+              <div class="section-header">
+                <h2>Your Relationship with this Mood</h2>
+                <span>What you've rated</span>
+              </div>
+              <div class="activity-list" id="mood-relationship"></div>
+
+              <div class="section-header">
+                <h2>Friends Activity</h2>
+                <span>Recent mood-adjacent ratings</span>
+              </div>
+              <div class="activity-list" id="mood-friends-activity"></div>
+
+              <div class="insight-banner" id="mood-banner">
+                <span class="pill-dot"></span>
+                A quick view of how this mood shows up in your listening.
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" id="song">
+            <header class="topbar">
+              <button class="ghost-button back-button" data-target="discover">←</button>
+              <div>
+                <p class="eyebrow">Song</p>
+                <h2 id="song-title">Song</h2>
+              </div>
+              <button class="ghost-button" id="song-more-btn">⋯</button>
+            </header>
+
+            <div class="content song-layout">
+              <div class="song-hero">
+                <div class="album-cover large purple" id="song-cover"></div>
+                <div>
+                  <h3 id="song-artist">Artist</h3>
+                  <p id="song-album">Album • Year</p>
+                </div>
+              </div>
+
+              <div class="rating-block">
+                <div class="rating-row main roomy">
+                  <div class="rating-main-left">
+                    <strong>Your Rating</strong>
+                    <div class="stars" id="song-your-rating">★★★★☆</div>
+                    <div class="rating-date" id="song-rated-date">Rated 2 hrs ago</div>
+                    <div class="your-comment" id="song-your-comment">Comment: no comments at all who cares.</div>
+                  </div>
+                  <div class="rating-action-wrap">
+                    <button class="primary-button small-btn" id="song-rate-btn">Rate</button>
+                  </div>
+                </div>
+                <div class="rating-row">
+                  <div>
+                    <strong>Friends Avg</strong>
+                    <span id="song-friends-count">15 friends</span>
+                  </div>
+                  <div class="stars muted" id="song-friends-rating">★★★☆☆</div>
+                </div>
+                <div class="rating-row">
+                  <div>
+                    <strong>Global Rating</strong>
+                    <span id="song-global-count">1,573 ratings</span>
+                  </div>
+                  <div class="stars muted" id="song-global-rating">★★★★☆</div>
+                </div>
+              </div>
+
+              <div class="section-header">
+                <h2>Friends’ Ratings</h2>
+                <span>Who said what</span>
+              </div>
+              <div class="friend-rating-list" id="song-friends"></div>
+            </div>
+          </section>
+
+          <section class="screen" id="friends">
+            <header class="topbar">
+              <div>
+                <p class="eyebrow">Social</p>
+                <h2>Friends</h2>
+              </div>
+            </header>
+
+            <div class="content">
+              <div class="search-actions friends-actions">
+                <label class="searchbar small-grow">
+                  <span>⌕</span>
+                  <input type="text" id="friends-search" placeholder="Find friends" />
+                </label>
+                <button class="primary-button" id="friends-search-btn">Search</button>
+              </div>
+              <div class="add-row">
+                <button class="primary-button secondary full" id="friends-add-btn">Add Friend</button>
+              </div>
+
+              <div class="toggle-row">
+                <button class="toggle active" data-friend-filter="all">All Friends</button>
+                <button class="toggle" data-friend-filter="aligned">Most Aligned</button>
+                <button class="toggle" data-friend-filter="least">Least Aligned</button>
+              </div>
+
+              <div class="friend-list" id="friends-list"></div>
+
+              <div class="section-header">
+                <h2>Discover People</h2>
+                <span>Similar taste</span>
+              </div>
+              <div class="friend-list" id="discover-people-list"></div>
+            </div>
+          </section>
+
+          <section class="screen" id="friend-profile">
+            <header class="topbar">
+              <button class="ghost-button back-button" data-target="friends">←</button>
+              <div>
+                <p class="eyebrow">Friend Profile</p>
+                <h2 id="friend-name">Friend</h2>
+              </div>
+              <button class="primary-button small-btn" id="friend-follow-btn">Follow</button>
+            </header>
+
+            <div class="content">
+              <div class="profile-hero profile-hero-card">
+                <img class="avatar-photo xl" id="friend-photo" alt="friend photo" />
+                <div>
+                  <h3 id="friend-handle">@friendhandle</h3>
+                  <p id="friend-tagline">A quick read on their taste.</p>
+                </div>
+              </div>
+
+              <div class="compatibility-card">
+                <div>
+                  <p class="eyebrow">Taste Match</p>
+                  <h3 id="friend-match">85%</h3>
+                  <p id="friend-match-copy">what that means.</p>
+                </div>
+                <div class="match-ring" id="friend-ring">85</div>
+              </div>
+
+              <div class="stats-grid four">
+                <div class="stat-box">
+                  <span>Avg Rating</span>
+                  <strong id="friend-avg-rating">4.3</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Top Genre</span>
+                  <strong id="friend-top-genre">Indie</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Top Mood</span>
+                  <strong id="friend-top-mood">Late Night</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Songs Rated</span>
+                  <strong id="friend-songs-rated">0</strong>
+                </div>
+              </div>
+
+              <div class="section-header">
+                <h2>Shared Ground</h2>
+                <span>Ratings you both liked</span>
+              </div>
+              <div class="comparison-list" id="friend-agree"></div>
+
+              <div class="section-header">
+                <h2>Points of Tension</h2>
+                <span>Different ratings</span>
+              </div>
+              <div class="comparison-list" id="friend-tension"></div>
+
+              <div class="section-header">
+                <h2>All Songs Rated</h2>
+                <button class="inline-link" id="friend-view-all-rated">View all</button>
+              </div>
+              <div class="activity-list" id="friend-all-rated"></div>
+
+              <div class="section-header">
+                <h2>Recent Activity</h2>
+                <span>Latest reviews</span>
+              </div>
+              <div class="activity-list" id="friend-activity"></div>
+            </div>
+          </section>
+
+          <section class="screen" id="profile">
+            <header class="topbar">
+              <div>
+                <p class="eyebrow">My Profile</p>
+                <h2>You</h2>
+              </div>
+              <button class="ghost-button">✎</button>
+            </header>
+
+            <div class="content">
+              <div class="profile-hero">
+                <img class="avatar-photo xl" id="my-photo" alt="your photo" />
+                <div>
+                  <h3>@you</h3>
+                  <p>Your taste profile and recent history.</p>
+                </div>
+              </div>
+
+              <div class="stats-grid four">
+                <div class="stat-box">
+                  <span>Avg Rating</span>
+                  <strong>4.2</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Top Genre</span>
+                  <strong>Indie</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Top Mood</span>
+                  <strong>Late Night</strong>
+                </div>
+                <div class="stat-box">
+                  <span>Songs Rated</span>
+                  <strong id="my-songs-rated">0</strong>
+                </div>
+              </div>
+
+              <div class="section-header">
+                <h2>Recent History</h2>
+                <span>Most recent activity</span>
+              </div>
+              <div class="activity-list" id="profile-history"></div>
+
+              <div class="section-header">
+                <h2>Your Top Rated</h2>
+                <span>Current favorites</span>
+              </div>
+              <div class="card-row" id="profile-top-rated"></div>
+            </div>
+          </section>
+
+          <div class="modal hidden" id="rate-modal">
+            <div class="modal-card">
+              <div class="modal-header">
+                <h3>Rate this song</h3>
+                <button class="ghost-button" id="close-rate-modal">×</button>
+              </div>
+              <div class="modal-stars" id="modal-stars">
+                <button data-stars="1">★</button>
+                <button data-stars="2">★</button>
+                <button data-stars="3">★</button>
+                <button data-stars="4">★</button>
+                <button data-stars="5">★</button>
+              </div>
+              <label class="comment-label">Comment</label>
+              <textarea id="rate-comment-input" class="comment-input" placeholder="Add a note about why you rated it this way"></textarea>
+              <button class="primary-button full" id="save-rating-btn">Save Rating</button>
+            </div>
+          </div>
+
+          <nav class="bottom-nav">
+            <button class="nav-item active" data-target="home">
+              <span>⌂</span>
+              <small>Home</small>
+            </button>
+            <button class="nav-item" data-target="discover">
+              <span>⌕</span>
+              <small>Discover</small>
+            </button>
+            <button class="nav-item" data-target="friends">
+              <span>◎</span>
+              <small>Friends</small>
+            </button>
+            <button class="nav-item" data-target="profile">
+              <span>◐</span>
+              <small>Profile</small>
+            </button>
+          </nav>
+        </div>
+      </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
